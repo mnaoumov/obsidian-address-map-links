@@ -31,7 +31,7 @@ The repo was generated on 2026-10-29 with `create-obsidian-plugin` (preset `all-
 
 **Tests:** unit tests at 100% coverage, and `src/address/address-map-links.cross-platform.integration.test.ts` drives Live Preview, the click, a property edit, Reading view, the provider setting and the way back, on desktop and Android.
 
-**Released: 1.0.0** on 2026-11-04, with `minAppVersion` 1.15.0. The README links `CHANGELOG.md`.
+**Released: 1.1.0** on 2026-11-30 (Apple Maps provider), after 1.0.0 on 2026-11-04 and 1.0.1 on 2026-11-10, with `minAppVersion` 1.15.1 (1.0.0 shipped with 1.15.0). The README links `CHANGELOG.md`.
 
 **Listed** in the community directory as `address-map-links` since 2026-11-05. The automated review of 1.0.0 is Satisfactory: the only findings are the `fs` and Electron IPC warnings from the demo-vault opener `@mnaoumov/obsidian-lib` bundles into every plugin, and the extra demo-vault zip release asset, both expected.
 
