@@ -1,5 +1,27 @@
 # CHANGELOG
 
+## 1.1.0
+
+This release has 1 new feature, 1 fix and 7 documentation changes. 6 maintenance commits (tests, build, CI, refactoring, dependencies) are not listed.
+
+### New
+
+- **map-provider:** add Apple Maps as a third map provider
+
+### Fixed
+
+- **test:** hold the test:coverage gate at 100%
+
+### Documentation
+
+- **readme:** add the missing comma to the Debugging section
+- write command names as one code span
+- say the Open demo vault command is desktop-only
+- **screenshots:** recapture the store screenshots with the Apple Maps provider
+- **readme:** refresh the See also table with four more related plugins
+- **readme:** switch to the plugin badge line
+- **readme:** show the Buy Me a Coffee button in the Support section
+
 ## 1.0.1
 
 This release has 1 fix and 2 documentation changes. 1 maintenance commit (tests, build, CI, refactoring, dependencies) is not listed.
