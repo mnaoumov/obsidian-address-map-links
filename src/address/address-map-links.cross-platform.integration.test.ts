@@ -75,7 +75,7 @@ describe('address map links', () => {
           }
           await waitUntil({ predicate: () => findSelect() !== null, timeoutInMilliseconds: 5000 });
           const selectEl = findSelect();
-          const option = [...selectEl?.options ?? []].find((el) => el.textContent === optionLabel);
+          const option = [...(selectEl?.options ?? [])].find((el) => el.textContent === optionLabel);
           if (!selectEl || !option) {
             throw new Error(`No ${optionLabel} option in the ${SETTING_NAME} dropdown.`);
           }
