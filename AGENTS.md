@@ -77,3 +77,7 @@ The Properties panel does not edit nested objects; they are edited in Source mod
 ### Settings
 
 - Map provider: Google Maps (default), OpenStreetMap or Apple Maps, an enum dropdown listed in that order.
+
+## The documentation site is the demo vault
+
+`https://mnaoumov.dev/obsidian-address-map-links/` is built from `demo-vault/` by `npm run docs:build` (`buildPluginDocsSite` from `@mnaoumov/obsidian-dev-toolkit/docs-site/plugin-docs-site`, configured in `scripts/docs-site-config.ts`), and deployed by `.github/workflows/build-pages.yml` on each release or a dispatch on `main`. A numbered vault-root note becomes `guides/<slug>/` with its number dropped (`01 Address links.md` is `guides/address-links/`), `00 Start.md` is the home page, and other notes are pages under `vault/`. Renaming a numbered note therefore moves its URL, which the README links to. The generated pages under `docs/src/content/docs/` are gitignored.
