@@ -25,8 +25,20 @@ const DEMO_VAULT_GLOBAL_SETUP_FILE = './scripts/demo-vault-global-setup.ts';
  * explicit operation (`npm run capture:screenshots`), and folding it into the standard projects would rewrite
  * the PNGs on every run.
  */
-const DESKTOP_CAPTURE_TEST_FILES = 'src/**/*.desktop-capture.integration.test.ts';
+const DESKTOP_CAPTURE_TEST_FILES = 'src/screenshots.desktop-capture.integration.test.ts';
 const ANDROID_CAPTURE_TEST_FILES = 'src/**/*.android-capture.integration.test.ts';
+
+/**
+ * The README hero film (`npm run capture:films`). It shares the `*.desktop-capture.` suffix with the
+ * screenshot suite, so both projects are routed by FILE name, and a screenshot refresh never re-records it.
+ */
+const FILMS_CAPTURE_DESKTOP_TEST_FILES = 'src/captures/address-follows.desktop-capture.integration.test.ts';
+
+/**
+ * The film is one test of three frames, each behind a metadata-cache round trip and a render settle, which is
+ * more than the desktop project's default budget for a single test.
+ */
+const FILMS_CAPTURE_TIMEOUT_IN_MILLISECONDS = 300_000;
 
 /**
  * The closures both capture suites stage their frames with.
@@ -101,6 +113,15 @@ export const config = defineObsidianPluginVitestConfig({
           globalSetup: [DEMO_VAULT_GLOBAL_SETUP_FILE],
           include: [DESKTOP_CAPTURE_TEST_FILES],
           name: 'capture-screenshots:desktop'
+        }
+      },
+      {
+        test: {
+          ...context.desktop,
+          globalSetup: [DEMO_VAULT_GLOBAL_SETUP_FILE],
+          include: [FILMS_CAPTURE_DESKTOP_TEST_FILES],
+          name: 'capture-films:desktop',
+          testTimeout: FILMS_CAPTURE_TIMEOUT_IN_MILLISECONDS
         }
       },
       {
