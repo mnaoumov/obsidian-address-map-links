@@ -41,6 +41,8 @@ import {
   it
 } from 'vitest';
 
+import type { StageInput } from '../test-helpers/screenshot-stages.test.helper.ts';
+
 import {
   areAllLinksResolved,
   pollStage,
@@ -118,7 +120,7 @@ beforeAll(async () => {
 describe('desktop demo film', () => {
   it('address-follows - the map link follows the address properties as they change', async () => {
     const shown = await pollInObsidian({
-      input: { stage: 'live-preview' },
+      input: { stage: 'live-preview' } satisfies StageInput,
       intervalInMilliseconds: POLL_INTERVAL_IN_MILLISECONDS,
       poll: pollStage,
       start: startStage,
