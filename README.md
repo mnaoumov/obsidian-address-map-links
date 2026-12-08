@@ -2,52 +2,87 @@
 
 [![Buy Me a Coffee](https://img.shields.io/badge/Buy%20Me%20a%20Coffee-ffdd00?logo=buy-me-a-coffee&logoColor=black)](https://www.buymeacoffee.com/mnaoumov) [![GitHub release](https://img.shields.io/github/v/release/mnaoumov/obsidian-address-map-links)](https://github.com/mnaoumov/obsidian-address-map-links/releases) [![Obsidian downloads](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2Fobsidianmd%2Fobsidian-releases%2Fmaster%2Fcommunity-plugin-stats.json&query=%24%5B%27address-map-links%27%5D.downloads&label=Obsidian%20downloads)](https://community.obsidian.md/plugins/address-map-links) [![Minimum Obsidian version](https://img.shields.io/github/manifest-json/minAppVersion/mnaoumov/obsidian-address-map-links?label=Obsidian)](https://github.com/mnaoumov/obsidian-address-map-links/blob/main/manifest.json) [![CI](https://img.shields.io/github/actions/workflow/status/mnaoumov/obsidian-address-map-links/ci.yml?branch=main&label=CI)](https://github.com/mnaoumov/obsidian-address-map-links/actions/workflows/ci.yml) [![Coverage: 100%](https://img.shields.io/badge/coverage-100%25-brightgreen)](https://github.com/mnaoumov/obsidian-address-map-links)
 
-A person's or a place's note often holds its address, but in Obsidian an address is just text: to see where it is you copy it into a map yourself. A plugin that writes a map link into the note fixes that once, and the stored link goes stale the moment the address changes.
-
-`Address Map Links` reads the address properties a note already has, such as `homeAddress` and `workAddress` with their `street`, `city` and `country`, and shows each one as a clickable map link right under the properties, in Reading view and Live Preview. Nothing is written into the note, so the link always follows the current values, and a `city` or `country` that links to a place note reads as that note's title. Google Maps by default, OpenStreetMap or Apple Maps as a setting; on Android a Google Maps link opens the Maps app.
+Shows a note's address properties as clickable map links under its properties, built live, with nothing stored in the note.
 
 <!-- markdownlint-disable MD033 -->
 
-<a href="https://github.com/mnaoumov/obsidian-address-map-links/blob/HEAD/images/screenshots/screenshot-desktop-1.png"><img src="images/screenshots/screenshot-desktop-1.png" alt="Address properties shown as map links under the properties" width="600"></a>
-
-<details>
-<summary>More screenshots</summary>
-
-<div>
-<a href="https://github.com/mnaoumov/obsidian-address-map-links/blob/HEAD/images/screenshots/screenshot-desktop-2.png"><img src="images/screenshots/screenshot-desktop-2.png" alt="A custom address type, a street alone and a link to a missing note" width="600"></a>
-<a href="https://github.com/mnaoumov/obsidian-address-map-links/blob/HEAD/images/screenshots/screenshot-desktop-3.png"><img src="images/screenshots/screenshot-desktop-3.png" alt="Choose Google Maps, OpenStreetMap or Apple Maps" width="600"></a>
-<a href="https://github.com/mnaoumov/obsidian-address-map-links/blob/HEAD/images/screenshots/screenshot-mobile-1.png"><img src="images/screenshots/screenshot-mobile-1.png" alt="Address properties shown as map links under the properties" width="270"></a>
-<a href="https://github.com/mnaoumov/obsidian-address-map-links/blob/HEAD/images/screenshots/screenshot-mobile-2.png"><img src="images/screenshots/screenshot-mobile-2.png" alt="A custom address type, a street alone and a link to a missing note" width="270"></a>
-<a href="https://github.com/mnaoumov/obsidian-address-map-links/blob/HEAD/images/screenshots/screenshot-mobile-3.png"><img src="images/screenshots/screenshot-mobile-3.png" alt="Choose Google Maps, OpenStreetMap or Apple Maps" width="270"></a>
-</div>
-
-</details>
+<a href="https://github.com/mnaoumov/obsidian-address-map-links/blob/HEAD/images/films/address-follows.mp4"><picture><source media="(prefers-reduced-motion: reduce)" srcset="https://raw.githubusercontent.com/mnaoumov/obsidian-address-map-links/HEAD/images/films/address-follows.png"><img src="images/films/address-follows.gif" alt="A note's work and home addresses show as map links under its properties; the work street is changed, and the link follows at once" width="600"></picture></a>
 
 <!-- markdownlint-enable MD033 -->
 
-## Demo vault
+- One map link per address: `homeAddress`, `workAddress` and any `<type>Address` object of your own, labelled by its type.
+- Partial addresses still link: `street`, `city` and `country` are all optional.
+- A `city` or `country` that links to a place note reads as that note's title, and follows a rename.
+- Nothing is written into the note, so the link never goes stale and the note stays plain properties.
+- Google Maps by default, OpenStreetMap or Apple Maps as a setting; on Android a Google Maps link opens the Maps app.
 
-**The documentation is an interactive demo vault.** Every feature has a note that explains what it does and why you would want it, with a button that opens a sample note so you can see the links at once.
+## Quick start
 
-**[Start reading here](<./demo-vault/00 Start.md>)** — it is plain markdown, so it works on `GitHub` with nothing installed.
+1. Install the plugin from [the official Community Plugins repository](https://community.obsidian.md/plugins/address-map-links) and enable it.
+2. Give a note an address property in Source mode, such as:
 
-A copy of the vault ships with every release. You can access it via any of the following:
+   ```yaml
+   workAddress:
+     street: 10 Downing Street
+     city: London
+     country: United Kingdom
+   ```
 
-1. Running the `Address Map Links: Open demo vault` command, on desktop. The command is not available on mobile, so use the next option there.
-2. Downloading `address-map-links-demo-vault.zip` from the [Releases](https://github.com/mnaoumov/obsidian-address-map-links/releases). It unzips into a single `address-map-links-demo-vault-<version>` folder.
-3. Browsing its source in [`demo-vault/`](./demo-vault/README.md) in this repository.
+3. Switch back to Live Preview or Reading view: a **Work** map link shows right under the properties.
 
-## What it does
+The documentation is an interactive demo vault, with buttons that open sample notes so you see the links at once. You can open it by:
 
-1. **One map link per address**: every property whose name ends in `Address` and whose value is an object is an address, so `homeAddress`, `workAddress` and any `<type>Address` of your own each get a link, labelled `Home`, `Work` or the type in sentence case: see [Address links](<./demo-vault/01 Address links.md>).
-2. **Partial addresses**: `street`, `city` and `country` are all optional, so a city and a country alone, or a street alone, still link.
-3. **Place notes**: a `city` or `country` that links to a note reads as that note's `title` property, or its name. A link to a note that does not exist reads as its own text. Rename a place note and Obsidian updates the links, so the map link follows.
-4. **Nothing stored**: the link is built from the current properties every time the note is shown. Disable the plugin and the note is still plain properties.
-5. **Map provider**: Google Maps, OpenStreetMap or Apple Maps, switched live. An Apple Maps link opens the Maps app on iPhone, iPad and Mac, and Apple Maps on the web elsewhere.
+1. [Browsing it online](https://mnaoumov.dev/obsidian-address-map-links/), with nothing installed.
+2. Running the `Address Map Links: Open demo vault` command, on desktop.
+3. Downloading `address-map-links-demo-vault.zip` from the [Releases](https://github.com/mnaoumov/obsidian-address-map-links/releases).
 
-Every setting is listed by its `data.json` key in [Settings](<./demo-vault/02 Settings.md>).
+## Feature tour
 
-The Properties panel does not edit an object value. Edit addresses in Source mode, or with [`Nested Properties`](https://github.com/mnaoumov/obsidian-nested-properties).
+### Address links
+
+A person's or a place's note often holds its address, but in Obsidian an address is just text you copy into a map yourself. This plugin shows one map link per property whose name ends in `Address` and whose value is an object, right under the properties, in Reading view and Live Preview. Each link is labelled `Home`, `Work` or the type in sentence case, and an address with only a city and a country, or only a street, still links.
+
+<!-- markdownlint-disable MD033 -->
+
+<a href="https://github.com/mnaoumov/obsidian-address-map-links/blob/HEAD/images/screenshots/screenshot-desktop-2.png"><img src="images/screenshots/screenshot-desktop-2.png" alt="A custom address type, a street alone and a link to a missing note" width="600"></a>
+
+<!-- markdownlint-enable MD033 -->
+
+More: [Address links](https://mnaoumov.dev/obsidian-address-map-links/guides/address-links/)
+
+### Place notes
+
+A `city` or `country` that links to a note reads as that note's `title` property, or its name. A link to a note that does not exist reads as its own text. Rename a place note and Obsidian updates the links, so the map link follows.
+
+More: [The properties it reads](https://mnaoumov.dev/obsidian-address-map-links/guides/address-links/#the-properties-it-reads)
+
+### Nothing stored
+
+A plugin that writes a map link into the note fixes the copying once, and the stored link goes stale the moment the address changes. This one builds the link from the current properties every time the note is shown. Disable the plugin and the note is still plain properties.
+
+More: [Nothing is stored](https://mnaoumov.dev/obsidian-address-map-links/guides/address-links/#nothing-is-stored)
+
+### Map provider
+
+Google Maps, OpenStreetMap or Apple Maps, switched live. An Apple Maps link opens the Maps app on iPhone, iPad and Mac, and Apple Maps on the web elsewhere.
+
+<!-- markdownlint-disable MD033 -->
+
+<a href="https://github.com/mnaoumov/obsidian-address-map-links/blob/HEAD/images/screenshots/screenshot-desktop-3.png"><img src="images/screenshots/screenshot-desktop-3.png" alt="Choose Google Maps, OpenStreetMap or Apple Maps" width="600"></a>
+
+<!-- markdownlint-enable MD033 -->
+
+More: [Settings](https://mnaoumov.dev/obsidian-address-map-links/guides/settings/)
+
+## Documentation
+
+- [Documentation](https://mnaoumov.dev/obsidian-address-map-links/): the demo vault as a website.
+- [Address links](https://mnaoumov.dev/obsidian-address-map-links/guides/address-links/): the address shape the plugin reads, and every shape it links.
+- [Settings](https://mnaoumov.dev/obsidian-address-map-links/guides/settings/): every setting, by its `data.json` key.
+- [Debugging](https://mnaoumov.dev/obsidian-lib/guides/debugging/): debug messages for this plugin (id: `address-map-links`) are hidden by default.
+- [Changelog](https://github.com/mnaoumov/obsidian-address-map-links/blob/HEAD/CHANGELOG.md)
+- [Contributing](https://github.com/mnaoumov/obsidian-address-map-links/blob/HEAD/CONTRIBUTING.md)
+- [Beta versions](https://github.com/mnaoumov/obsidian-address-map-links/releases): install the latest beta with [BRAT](https://community.obsidian.md/plugins/obsidian42-brat), by clicking [Install via BRAT](https://intradeus.github.io/http-protocol-redirector?r=obsidian://brat?plugin=https://github.com/mnaoumov/obsidian-address-map-links).
 
 ## See also
 
@@ -68,32 +103,6 @@ The Properties panel does not edit an object value. Edit addresses in Source mod
 | [`Wayfarer`](https://community.obsidian.md/plugins/wayfarer) | trip planning beside a map, with pasted Google Maps links as stops and headings as days | Different step: no trip, no map view and no pasted links; links the address properties a note already has |
 
 Last searched for similar plugins on 2026-11-23.
-
-## Installation
-
-The plugin is available in [the official Community Plugins repository](https://community.obsidian.md/plugins/address-map-links).
-
-### Beta versions
-
-To install the latest beta release of this plugin (regardless if it is available in [the official Community Plugins repository](https://community.obsidian.md) or not), follow these steps:
-
-1. Ensure you have the [BRAT plugin](https://community.obsidian.md/plugins/obsidian42-brat) installed and enabled.
-2. Click [Install via BRAT](https://intradeus.github.io/http-protocol-redirector?r=obsidian://brat?plugin=https://github.com/mnaoumov/obsidian-address-map-links).
-3. An Obsidian pop-up window should appear. In the window, click the `Add plugin` button once and wait a few seconds for the plugin to install.
-
-## Debugging
-
-By default, debug messages for this plugin (id: `address-map-links`) are hidden.
-
-If you need to enable them, refer to the [documentation](https://mnaoumov.dev/obsidian-lib/guides/debugging/).
-
-## Changelog
-
-All notable changes to this project will be documented in the [CHANGELOG](./CHANGELOG.md).
-
-## Contributing
-
-Contributions are welcome — see [CONTRIBUTING](./CONTRIBUTING.md) to get set up.
 
 ## Support
 
