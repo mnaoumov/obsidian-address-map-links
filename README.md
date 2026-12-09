@@ -19,7 +19,7 @@ Shows a note's address properties as clickable map links under its properties, b
 ## Quick start
 
 1. Install the plugin from [the official Community Plugins repository](https://community.obsidian.md/plugins/address-map-links) and enable it.
-2. Give a note an address property in Source mode, such as:
+2. Give a note an address property in Source mode, where properties show as the YAML frontmatter at the top of the note, such as:
 
    ```yaml
    workAddress:
@@ -91,7 +91,7 @@ More: [Settings](https://mnaoumov.dev/obsidian-address-map-links/guides/settings
 | Plugin | Features | How `Address Map Links` differs |
 | --- | --- | --- |
 | [`Beautiful Contact Cards`](https://community.obsidian.md/plugins/beautiful-contact-cards) | renders a contact card from a person's properties, a one-line address and past addresses included | Narrower than it, and only for addresses: links each address to a map; reads any `<type>Address` object, with place-note links for `city` and `country` |
-| [`Corduroy`](https://community.obsidian.md/plugins/corduroy) | searches Google Maps and stores the chosen place's coordinates in the frontmatter | Different step: reads addresses you already keep and stores nothing; no search and no coordinates |
+| [`Corduroy`](https://community.obsidian.md/plugins/corduroy) | searches Google Maps and stores the chosen place's coordinates in the note's properties | Different step: reads addresses you already keep and stores nothing; no search and no coordinates |
 | [`Geo Capture`](https://community.obsidian.md/plugins/geo-capture) | captures places, coordinates, map links and photo GPS into travel notes | Different step: renders a link live from address properties instead of capturing data into the note |
 | [`Geocode Note`](https://community.obsidian.md/plugins/geocode-note) | looks up an address or the current location and adds coordinates, an icon and a color to the note | Different step: no lookup and nothing written; links the address as text to a map search |
 | [`Geocoding Properties`](https://github.com/kepano/obsidian-geocoding-properties) (unlisted) | inserts address and location data from geocoding APIs as properties, map link included, on a command | Same goal as its map link: built when the note is read, so it never goes stale; no geocoding API and no key |
