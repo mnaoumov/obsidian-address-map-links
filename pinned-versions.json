@@ -43,6 +43,13 @@
       "manualCheck": "Remove the override when all three consumers admit >=14.0.2. Re-run npm audit, the project gate and a glob smoke of all three consumers.",
       "section": "overrides",
       "why": "Clears GHSA-3g3m-2fjr-6pw4 (AbortSignal cancellation bypass, glob >=9 <=14.0.1; patched 14.0.2), and with it the minimatch 9 that glob 10 carries. webdriverio (through obsidian-integration-testing) reaches glob ^10 via @wdio/config and archiver-utils, and linkinator requires glob ^13. @wdio/config and archiver-utils call only the retained sync API, linkinator only the named async `glob`; glob 15, which the sweep floated the override to as obsidian-lib and obsidian-dev-toolkit use, keeps both; the gate and integration suites pass on it. No direct dependency update reaches the fix. NEVER take the `npm audit fix --force` remedy: it downgrades obsidian-integration-testing and linkinator. Same override as obsidian-tag-notes."
+    },
+    "css-what": {
+      "check": "node -e \"const fs=require('node:fs');for(const p of ['svgo','cheerio-select'])console.log(JSON.parse(fs.readFileSync('node_modules/'+p+'/package.json','utf8')).dependencies['css-what'])\"",
+      "expect": "^7.0.0\n^6.1.0",
+      "manualCheck": "Remove the override when svgo and cheerio-select both declare css-what ^8.1.0 or later. Re-run npm audit, docs:build and the integration suites.",
+      "section": "overrides",
+      "why": "Clears GHSA-4x64-245j-54h4, GHSA-2xp8-p559-r942 and GHSA-9j36-46c5-8qff (css-what <8.1.0, patched in 8.1.0). Reached only through dev tooling: astro -> svgo (and its css-select), which declare css-what ^7.0.0, and obsidian-integration-testing -> webdriverio -> cheerio -> cheerio-select (and its css-select 5), which declare css-what ^6.1.0. No direct bump gets there. 8.x is ESM-only, which the CommonJS css-select 5 loads through require(esm) on current Node. NEVER take the npm audit fix --force remedy: it downgrades astro and obsidian-integration-testing."
     }
   }
 }
