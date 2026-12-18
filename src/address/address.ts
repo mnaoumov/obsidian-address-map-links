@@ -58,13 +58,13 @@ const QUERY_SEPARATOR = ', ';
  * @returns The addresses, in frontmatter order.
  */
 export function getAddresses(params: GetAddressesParams): Address[] {
-  const { frontmatter, frontmatterLinks, resolveLinkTitle } = params;
+  const { frontmatter, frontmatterLinks = [], resolveLinkTitle } = params;
   if (!frontmatter) {
     return [];
   }
 
   const linksByKey = new Map<string, FrontmatterLinkCache>();
-  for (const link of frontmatterLinks ?? []) {
+  for (const link of frontmatterLinks) {
     linksByKey.set(link.key, link);
   }
 
