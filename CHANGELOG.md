@@ -1,5 +1,22 @@
 # CHANGELOG
 
+## 1.2.0
+
+This release has 1 fix and 6 documentation changes. 11 maintenance commits (tests, build, CI, refactoring, dependencies) are not listed.
+
+### Fixed
+
+- **captures:** keep the film stage input a stage literal
+
+### Documentation
+
+- say properties instead of frontmatter in the README
+- **agents:** record the hero film and the four-audience README
+- **readme:** follow the four-audience skeleton with the demo film as hero
+- build the documentation site from the demo vault
+- sign the license as Michael Naumov
+- **agents:** record the 1.1.0 release
+
 ## 1.1.0
 
 This release has 1 new feature, 1 fix and 7 documentation changes. 6 maintenance commits (tests, build, CI, refactoring, dependencies) are not listed.
