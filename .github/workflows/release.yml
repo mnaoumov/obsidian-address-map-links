@@ -1,19 +1,43 @@
 name: Release
 
+# Two ways in. A tag push (`npm run release` locally) releases that tag: the reusable workflow checks the tag is
+# the manifest version, builds, archives `demo-vault/`, publishes the release and attests its assets. A dispatch
+# (`gh workflow run release.yml -f bump=patch`, or the Actions tab) cuts the release on CI with the tests first: it
+# runs the gate and the desktop integration suite on the head of the default branch, prepares the release commit and
+# tag, pushes the tag, builds, attests and publishes the release, and only then fast-forwards the default branch. The
+# tag that run pushes uses `GITHUB_TOKEN`, which starts no workflow, so the tag trigger does not release it twice.
+
 on:
   push:
     tags:
       - '*'
+  workflow_dispatch:
+    inputs:
+      bump:
+        description: major, minor, patch, a pre-release type or an exact version
+        required: true
+        type: string
+      dry-run:
+        description: Run the gate and the release script's dry run, and push nothing
+        type: boolean
+        default: false
+
+concurrency:
+  group: release
+  cancel-in-progress: false
 
 permissions:
+  actions: write
   contents: write
   id-token: write
   attestations: write
 
 jobs:
   release:
-    # Checks the tag is the manifest version, builds, archives `demo-vault/`, publishes the release and attests its
-    # Assets.
-    uses: mnaoumov/obsidian-dev-toolkit/.github/workflows/obsidian-plugin-release.yml@14.2.0
+    uses: mnaoumov/obsidian-dev-toolkit/.github/workflows/obsidian-plugin-release.yml@16.2.0
     with:
+      # Empty on a tag push, so the reusable workflow takes the tag path.
+      bump: ${{ inputs.bump }}
+      dry-run: ${{ inputs.dry-run || false }}
+      integration-command: npm run test:integration:desktop
       package-manager: npm
