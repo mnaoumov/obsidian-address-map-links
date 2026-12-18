@@ -90,7 +90,7 @@ interface HomeAddress {
 beforeAll(async () => {
   await applyObsidianTheme({ theme: 'dark', vaultPath: vaultPath() });
   await evalInObsidian({
-    callback({ app, captionBarHeightInPixels }): void {
+    async callback({ app, captionBarHeightInPixels, lib: { useVaultConfig } }): Promise<void> {
       /*
        * The encoder draws each caption in a bar over the bottom of the frame. The app is laid out above it, so
        * the caption never covers the status bar or the end of the note.
@@ -98,8 +98,9 @@ beforeAll(async () => {
       const band = `${String(captionBarHeightInPixels)}px`;
       activeDocument.querySelector<HTMLElement>(':scope .app-container')?.setCssStyles({ height: `calc(100% - ${band})` });
       activeDocument.querySelector<HTMLElement>(':scope .status-bar')?.setCssStyles({ bottom: band });
-      // Each note opens with its own `# H1`, so the inline title would print its name twice.
-      app.vault.setConfig('showInlineTitle', false);
+      // Each note opens with its own `# H1`, so the inline title would print its name twice. Set
+      // through the harness rather than `vault.setConfig`, so a late `vault.reloadConfig` cannot undo it before the shots.
+      await useVaultConfig({ values: { showInlineTitle: false } });
       app.updateInlineTitleDisplay();
       // No frame is about the right sidebar.
       app.workspace.rightSplit.collapse();
