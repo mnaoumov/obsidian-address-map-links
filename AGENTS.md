@@ -33,6 +33,8 @@ The repo was generated on 2026-10-29 with `create-obsidian-plugin` (preset `all-
 
 **Released: 1.1.0** on 2026-11-30 (Apple Maps provider), after 1.0.0 on 2026-11-04 and 1.0.1 on 2026-11-10, with `minAppVersion` 1.15.1 (1.0.0 shipped with 1.15.0). The README links `CHANGELOG.md`.
 
+**A release is cut on CI** by `.github/workflows/release.yml`, a caller of `@mnaoumov/obsidian-dev-toolkit`'s `obsidian-plugin-release.yml`: `gh workflow run release.yml -f bump=<major|minor|patch|x.y.z>`, with `-f dry-run=true` to stop after the release script's dry run. It runs the gate and `npm run test:integration:desktop` (on Linux, where the toolkit downloads Obsidian itself) on the head of `main`, pushes the tag, publishes and attests the release, and only then fast-forwards `main`. The same file keeps its tag-push trigger, so a local `npm run release` (the script was `version` until 2026-12-17) still publishes.
+
 **Listed** in the community directory as `address-map-links` since 2026-11-05. The automated review of 1.0.0 is Satisfactory: the only findings are the `fs` and Electron IPC warnings from the demo-vault opener `@mnaoumov/obsidian-lib` bundles into every plugin, and the extra demo-vault zip release asset, both expected.
 
 ## Design

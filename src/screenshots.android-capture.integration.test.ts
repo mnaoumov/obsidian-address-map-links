@@ -68,10 +68,11 @@ const IMAGES_DIRECTORY = join(process.cwd(), 'images', 'screenshots');
 
 beforeAll(async () => {
   await evalInObsidian({
-    callback({ app }): void {
+    async callback({ app, lib: { useVaultConfig } }): Promise<void> {
       app.changeTheme('obsidian');
-      // Each note opens with its own `# H1`, so the inline title would print every name twice.
-      app.vault.setConfig('showInlineTitle', false);
+      // Each note opens with its own `# H1`, so the inline title would print every name twice. Set
+      // through the harness rather than `vault.setConfig`, so a late `vault.reloadConfig` cannot undo it before the shots.
+      await useVaultConfig({ values: { showInlineTitle: false } });
       // On a phone the drawers cover the note.
       app.workspace.leftSplit.collapse();
       app.workspace.rightSplit.collapse();
