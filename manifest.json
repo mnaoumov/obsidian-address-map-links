@@ -1,7 +1,7 @@
 {
   "author": "mnaoumov",
   "authorUrl": "https://github.com/mnaoumov/",
-  "description": "Renders address properties as live map links when a note is read, without storing anything in the note.",
+  "description": "Shows a note's address properties as clickable map links under its properties, built live, with nothing stored in the note.",
   "fundingUrl": "https://www.buymeacoffee.com/mnaoumov",
   "id": "address-map-links",
   "isDesktopOnly": false,
