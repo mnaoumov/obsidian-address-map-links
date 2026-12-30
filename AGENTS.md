@@ -31,7 +31,7 @@ The repo was generated on 2026-10-29 with `create-obsidian-plugin` (preset `all-
 
 **Tests:** unit tests at 100% coverage, and `src/address/address-map-links.cross-platform.integration.test.ts` drives Live Preview, the click, a property edit, Reading view, the provider setting and the way back, on desktop and Android.
 
-**Released: 1.2.0** on 2026-12-18 (the update notice links the changelog), the first one cut on CI, after 1.1.0 on 2026-11-30 (Apple Maps provider), 1.0.0 on 2026-11-04 and 1.0.1 on 2026-11-10, with `minAppVersion` 1.15.1 (1.0.0 shipped with 1.15.0). The README links `CHANGELOG.md`.
+**Released: 1.3.0** on 2026-12-30 (`Request a feature` and `Start a discussion` commands), after 1.2.0 on 2026-12-18 (the update notice links the changelog; the first one cut on CI), 1.1.0 on 2026-11-30 (Apple Maps provider), 1.0.0 on 2026-11-04 and 1.0.1 on 2026-11-10, with `minAppVersion` 1.15.1 (1.0.0 shipped with 1.15.0). The README links `CHANGELOG.md`.
 
 **Two dependencies are held with a tilde, not a caret, so `update-npm-deps.ps1` resolves:** `sass-embedded` at ~1.109 (`vite` 8 peer-requires ^1.70) and `satteri` at ~0.11 (`@mnaoumov/typescript-dev-toolkit` 18 peer-accepts up to ^0.11.6). Each has a `pinned-versions.json` entry saying when to lift it. Put either back on a caret too early and the sweep fails at its resolve preflight, even though `npm ci` still accepts the lock and CI stays green.
 
