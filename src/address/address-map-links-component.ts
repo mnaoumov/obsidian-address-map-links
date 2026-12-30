@@ -13,7 +13,6 @@ import {
 } from 'obsidian';
 
 import type { MapProvider } from '../map-provider.ts';
-import type { Address } from './address.ts';
 
 import { buildMapUrl } from '../map-provider.ts';
 import { getAddresses } from './address.ts';
@@ -129,7 +128,7 @@ export class AddressMapLinksComponent extends ComponentEx {
   private getLinks(file: TFile): RenderedLink[] {
     const { metadataCache } = this.app;
     const cache = metadataCache.getFileCache(file);
-    const addresses: Address[] = getAddresses({
+    const addresses = getAddresses({
       frontmatter: cache?.frontmatter,
       frontmatterLinks: cache?.frontmatterLinks,
       resolveLinkTitle(link: string): null | string {
