@@ -1,5 +1,26 @@
 # CHANGELOG
 
+## 1.3.0
+
+This release has 1 new feature, 3 fixes and 4 documentation changes. 9 maintenance commits (tests, build, CI, refactoring, dependencies) are not listed.
+
+### New
+
+- **commands:** add `Request a feature` and `Start a discussion`
+
+### Fixed
+
+- **settings:** never save the defaults over settings that could not be read
+- **notices:** keep plugin notices until read, close update notice on any button
+- **manifest:** give manifest.json the README's one-line description
+
+### Documentation
+
+- **agents:** say that a CI release runs both integration suites
+- add .env.example with every key of .env
+- **agents:** drop the lifted `dprint` hold
+- **agents:** record the 1.2.0 release and the held dependencies
+
 ## 1.2.0
 
 This release has 1 fix and 6 documentation changes. 11 maintenance commits (tests, build, CI, refactoring, dependencies) are not listed.
