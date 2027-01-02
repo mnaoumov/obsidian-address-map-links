@@ -16,7 +16,7 @@ Find them in Obsidian under **Settings → Community plugins → `Address Map Li
 
 Change the setting without leaving this note. The change applies live — every open note's links are rebuilt, so there is no reload.
 
-```code-button
+```codescript-toolkit-button
 ---
 caption: Set mapProvider to OpenStreetMap
 ---
@@ -27,7 +27,7 @@ Manual equivalent: pick **OpenStreetMap** under **Map provider** in the settings
 
 Open [Ada Example](<./Materials/01 Address links/Ada Example.md>) now and hover a link: it points at `openstreetmap.org`. When you are done, put it back:
 
-```code-button
+```codescript-toolkit-button
 ---
 caption: Reset mapProvider to Google Maps
 ---
