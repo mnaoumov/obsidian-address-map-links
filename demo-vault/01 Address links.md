@@ -24,7 +24,7 @@ The Properties panel does not edit an object value. Edit addresses in Source mod
 
 [Ada Example](<./Materials/01 Address links/Ada Example.md>) has a work address with all three parts, and a home address with only a city and a country. Her work city links to [London](<./Materials/01 Address links/Places/London.md>), whose `title` is `City of London`, so the link reads `City of London`. Her work country links to [United Kingdom](<./Materials/01 Address links/Places/United Kingdom.md>), which has no `title`, so it reads as the note's name.
 
-```code-button
+```codescript-toolkit-button
 ---
 caption: Open the sample person in Live Preview
 ---
@@ -44,7 +44,7 @@ Click a link: it opens in your browser on desktop, and in the Maps app on Androi
 - a `studioAddress` with only a street;
 - an `emailAddress` that holds text, not an object, so it is not an address and gets no link.
 
-```code-button
+```codescript-toolkit-button
 ---
 caption: Open the second sample person in Reading view
 ---
